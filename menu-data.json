@@ -1,0 +1,1341 @@
+{
+  "CONFIG": {
+    "currency": {
+      "en": "SDG",
+      "ar": "ج.س"
+    },
+    "address": {
+      "en": "Your street, your city – add the real address",
+      "ar": "الشارع، المدينة – ضع العنوان الحقيقي هنا"
+    },
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Napoli+Fries",
+    "hours": [
+      {
+        "en": "Every day",
+        "ar": "كل يوم",
+        "t": "12:00 PM – 12:00 AM"
+      }
+    ],
+    "phones": [
+      {
+        "label": {
+          "en": "Orders & inquiries",
+          "ar": "الطلبات والاستفسار"
+        },
+        "num": "+249000000000"
+      }
+    ],
+    "whatsapp": "249000000000",
+    "social": {
+      "instagram": "https://instagram.com/napolifries",
+      "facebook": "https://facebook.com/napolifries",
+      "tiktok": "https://tiktok.com/@napolifries",
+      "snapchat": "https://snapchat.com/add/napolifries"
+    }
+  },
+  "T": {
+    "en": {
+      "nav_menu": "Browse menu",
+      "nav_contact": "Contact",
+      "h1a": "Pizza from Naples.",
+      "h1b": "Fries with a crown.",
+      "sub": "Pizza, crispy chicken, burgers, panini and loaded fries. Browse the full menu and pick your favorite.",
+      "cta1": "View the menu",
+      "cta2": "Find us",
+      "search": "Search the menu",
+      "empty": "No dish matches your search. Try another word.",
+      "ab_h": "Italian flavor, golden crunch.",
+      "ab_p": "Napoli Fries brings the spirit of Naples to your table: stretchy cheese pizzas, crispy fried chicken, stacked burgers and fries loaded to the edge. Come hungry, leave happy.",
+      "loc": "Find us",
+      "map": "Open in Google Maps",
+      "hours": "Opening hours",
+      "call": "Call or message",
+      "follow": "Follow us",
+      "foot": "Prices may change without notice.",
+      "wa": "WhatsApp",
+      "callw": "Call"
+    },
+    "ar": {
+      "nav_menu": "تصفّح المنيو",
+      "nav_contact": "تواصل",
+      "h1a": "بيتزا من نابولي.",
+      "h1b": "وبطاطس بتاج.",
+      "sub": "بيتزا ودجاج مقرمش وبرجر وبانيني وبطاطس محمّلة. تصفّح المنيو كامل واختار صنفك المفضّل.",
+      "cta1": "شوف المنيو",
+      "cta2": "موقعنا",
+      "search": "ابحث في المنيو",
+      "empty": "ما في صنف مطابق لبحثك. جرّب كلمة تانية.",
+      "ab_h": "طعم إيطالي، وقرمشة ذهبية.",
+      "ab_p": "نابولي فرايز بتجيب ليك روح نابولي على السفرة: بيتزا بجبنة مطاطية، ودجاج مقرمش، وبرجر مرتّب، وبطاطس محمّلة لحدّ الحافة. تعال جعان وامشي مبسوط.",
+      "loc": "موقعنا",
+      "map": "افتح في خرائط جوجل",
+      "hours": "ساعات العمل",
+      "call": "اتصل أو راسلنا",
+      "follow": "تابعنا",
+      "foot": "الأسعار قابلة للتغيير بدون إشعار.",
+      "wa": "واتساب",
+      "callw": "اتصال"
+    }
+  },
+  "CATS": [
+    {
+      "id": "pizza",
+      "ic": "fa-solid fa-pizza-slice",
+      "en": "Pizza",
+      "ar": "البيتزا",
+      "glow": "#5a2a22",
+      "note": {
+        "en": "Pick your size: 10, 12 or 14 inches",
+        "ar": "اختار حجمك: 10 أو 12 أو 14 إنش"
+      }
+    },
+    {
+      "id": "burger",
+      "ic": "fa-solid fa-burger",
+      "en": "Burgers",
+      "ar": "البرجر",
+      "glow": "#5a3b1d"
+    },
+    {
+      "id": "chicken",
+      "ic": "fa-solid fa-drumstick-bite",
+      "en": "Fried chicken",
+      "ar": "الدجاج المقلي",
+      "glow": "#5c3517"
+    },
+    {
+      "id": "fries",
+      "ic": "fa-solid fa-bowl-food",
+      "en": "Fries",
+      "ar": "البطاطس",
+      "glow": "#5a4a1a"
+    },
+    {
+      "id": "panini",
+      "ic": "fa-solid fa-bread-slice",
+      "en": "Panini sandwiches",
+      "ar": "سندوتشات البانيني",
+      "glow": "#4c3a22"
+    },
+    {
+      "id": "apps",
+      "ic": "fa-solid fa-cheese",
+      "en": "Appetizers",
+      "ar": "المقبّلات",
+      "glow": "#54401c"
+    },
+    {
+      "id": "kids",
+      "ic": "fa-solid fa-child",
+      "en": "Kids meals",
+      "ar": "وجبات الأطفال",
+      "glow": "#2f4a4f"
+    },
+    {
+      "id": "drinks",
+      "ic": "fa-solid fa-glass-water",
+      "en": "Soft drinks",
+      "ar": "المشروبات الغازية",
+      "glow": "#4a2323"
+    },
+    {
+      "id": "juice",
+      "ic": "fa-solid fa-martini-glass-citrus",
+      "en": "Fresh juices",
+      "ar": "العصائر الطازجة",
+      "glow": "#3f4a1f"
+    }
+  ],
+  "ITEMS": [
+    {
+      "cat": "pizza",
+      "id": "napoli",
+      "en": "Napoli Pizza",
+      "ar": "بيتزا نابولي",
+      "de": "Our signature: mozzarella, pepperoni, black olives and fresh basil.",
+      "da": "توقيعنا: موزاريلا وببروني وزيتون أسود وريحان طازج.",
+      "tag": "sig",
+      "art": "pizza",
+      "tp": [
+        "pep",
+        "olive",
+        "basil"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 12000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 16000
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 20000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "marg",
+      "en": "Margherita",
+      "ar": "مارغريتا",
+      "de": "Tomato sauce, mozzarella and fresh basil. The Neapolitan classic.",
+      "da": "صلصة طماطم وموزاريلا وريحان طازج. الكلاسيكية النابولية.",
+      "art": "pizza",
+      "tp": [
+        "basil"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 8000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 11000
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 14000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "pepp",
+      "en": "Pepperoni",
+      "ar": "ببروني",
+      "de": "Double pepperoni over melted mozzarella.",
+      "da": "شرائح ببروني مضاعفة فوق موزاريلا ذائبة.",
+      "art": "pizza",
+      "tp": [
+        "pep",
+        "pep"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 13500
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "supr",
+      "en": "Super Supreme",
+      "ar": "سوبر سوبريم",
+      "de": "Beef, pepperoni, peppers, mushrooms, olives and onions.",
+      "da": "لحم وببروني وفلفل وفطر وزيتون وبصل.",
+      "art": "pizza",
+      "tp": [
+        "pep",
+        "beef",
+        "pepper",
+        "mush",
+        "olive",
+        "onion"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 12000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 16000
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 20000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "veg",
+      "en": "Veggie Delight",
+      "ar": "فيجي ديلايت",
+      "de": "Peppers, mushrooms, olives, onions and sweet corn.",
+      "da": "فلفل وفطر وزيتون وبصل وذرة حلوة.",
+      "art": "pizza",
+      "tp": [
+        "pepper",
+        "mush",
+        "olive",
+        "onion",
+        "corn"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 13500
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "legend",
+      "en": "Beef Legend",
+      "ar": "بيف ليجند",
+      "de": "Seasoned minced beef, onions and mozzarella.",
+      "da": "لحم مفروم متبّل وبصل وموزاريلا.",
+      "art": "pizza",
+      "tp": [
+        "beef",
+        "onion"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 13500
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "meat",
+      "en": "Meat Lovers",
+      "ar": "ميت لافرز",
+      "de": "Beef, pepperoni and sausage piled on stretchy cheese.",
+      "da": "لحم وببروني ونقانق فوق جبنة مطاطية.",
+      "art": "pizza",
+      "tp": [
+        "beef",
+        "pep",
+        "beef",
+        "chick"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 12000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 16000
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 20000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "steak",
+      "en": "Steak Casa",
+      "ar": "ستيك كاسا",
+      "de": "Sliced steak, peppers, onions and garlic sauce.",
+      "da": "شرائح ستيك مع فلفل وبصل وصلصة الثوم.",
+      "art": "pizza",
+      "tp": [
+        "beef",
+        "pepper",
+        "onion"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 12000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 16000
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 20000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "smoky",
+      "en": "Smoky BBQ",
+      "ar": "سموكي باربكيو",
+      "de": "BBQ chicken, smoky sauce and red onions.",
+      "da": "دجاج باربكيو وصلصة مدخّنة وبصل أحمر.",
+      "art": "pizza",
+      "tp": [
+        "chick",
+        "onion",
+        "bbq"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 13500
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "ranch",
+      "en": "Ranch Chicken",
+      "ar": "رانش تشيكن",
+      "de": "Grilled chicken, creamy ranch and mozzarella.",
+      "da": "دجاج مشوي مع صلصة الرانش والموزاريلا.",
+      "art": "pizza",
+      "tp": [
+        "chick",
+        "chick",
+        "basil"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 13500
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "buff",
+      "en": "Buffalo Chicken",
+      "ar": "بوفالو تشيكن",
+      "de": "Spicy buffalo chicken with a cool ranch drizzle.",
+      "da": "دجاج بوفالو حار مع رشّة رانش باردة.",
+      "tag": "hot",
+      "art": "pizza",
+      "tp": [
+        "chick",
+        "chili"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 13500
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "pollo",
+      "en": "Pollo Royale",
+      "ar": "بولو رويال",
+      "de": "Chicken, mushrooms and a rich white sauce.",
+      "da": "دجاج وفطر وصلصة بيضاء غنية.",
+      "art": "pizza",
+      "tp": [
+        "chick",
+        "mush"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 13500
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "fiesta",
+      "en": "Fiesta BBQ",
+      "ar": "فييستا باربكيو",
+      "de": "Chicken, corn, peppers and BBQ sauce.",
+      "da": "دجاج وذرة وفلفل وصلصة باربكيو.",
+      "art": "pizza",
+      "tp": [
+        "chick",
+        "corn",
+        "pepper",
+        "bbq"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 13500
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "triple",
+      "en": "Triple Cheesy",
+      "ar": "تريبل تشيزي",
+      "de": "A blend of mozzarella, cheddar and cream cheese.",
+      "da": "مزيج من الموزاريلا والشيدر والجبنة الكريمية.",
+      "art": "pizza",
+      "tp": [
+        "cheddar",
+        "cheddar"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 13500
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "pizza",
+      "id": "volc",
+      "en": "Volcano Rush",
+      "ar": "فولكانو راش",
+      "de": "Fiery: jalapeños, chili flakes and hot sauce.",
+      "da": "حارّة نار: هالبينو وشطة وصلصة حارة.",
+      "tag": "hot",
+      "art": "pizza",
+      "tp": [
+        "jal",
+        "chili",
+        "pep"
+      ],
+      "v": [
+        {
+          "l": {
+            "en": "10\"",
+            "ar": "10 إنش",
+            "n": 10
+          },
+          "p": 12000
+        },
+        {
+          "l": {
+            "en": "12\"",
+            "ar": "12 إنش",
+            "n": 12
+          },
+          "p": 16000
+        },
+        {
+          "l": {
+            "en": "14\"",
+            "ar": "14 إنش",
+            "n": 14
+          },
+          "p": 20000
+        }
+      ]
+    },
+    {
+      "cat": "burger",
+      "id": "crispyb",
+      "en": "Classic Crispy Chicken",
+      "ar": "كلاسيك كرسبي تشيكن",
+      "de": "Crispy chicken fillet, lettuce and creamy sauce in a toasted bun.",
+      "da": "فيليه دجاج مقرمش وخس وصلصة كريمية في خبز محمّص.",
+      "v": [
+        {
+          "p": 7000
+        }
+      ],
+      "art": "burger",
+      "pat": "#e2a23c",
+      "ch": 0
+    },
+    {
+      "cat": "burger",
+      "id": "melt",
+      "en": "Napoli Melt",
+      "ar": "نابولي ملت",
+      "de": "Juicy beef patty under melted cheese and caramelized onions.",
+      "da": "قطعة لحم طرية تحت جبنة ذائبة وبصل مكرمل.",
+      "v": [
+        {
+          "p": 9000
+        }
+      ],
+      "art": "burger",
+      "pat": "#5a3320",
+      "ch": 1
+    },
+    {
+      "cat": "burger",
+      "id": "sigb",
+      "en": "Napoli Chicken Signature",
+      "ar": "نابولي تشيكن سيغنتشر",
+      "de": "Our signature chicken burger with cheese and house sauce.",
+      "da": "برجر الدجاج الخاص بنا مع الجبنة وصلصة المطعم.",
+      "v": [
+        {
+          "p": 9500
+        }
+      ],
+      "art": "burger",
+      "pat": "#d9902f",
+      "ch": 1,
+      "tag": "sig"
+    },
+    {
+      "cat": "burger",
+      "id": "crunchr",
+      "en": "Crunch Royale",
+      "ar": "كرنش رويال",
+      "de": "Extra-crunchy chicken, cheese, pickles and spicy mayo.",
+      "da": "دجاج مقرمش زيادة وجبنة ومخلل ومايونيز حار.",
+      "v": [
+        {
+          "p": 10000
+        }
+      ],
+      "art": "burger",
+      "pat": "#cf7a25",
+      "ch": 1
+    },
+    {
+      "cat": "chicken",
+      "id": "broast",
+      "en": "Broast",
+      "ar": "بروستد",
+      "de": "Pressure-fried, juicy inside and golden outside. Served with fries and garlic dip.",
+      "da": "مقلي بالضغط، طري من جوّه وذهبي من برّه. يقدَّم مع بطاطس وتومية.",
+      "art": "chicken",
+      "col": "#c9772b",
+      "v": [
+        {
+          "l": {
+            "en": "2 pcs",
+            "ar": "2 قطع"
+          },
+          "p": 9000
+        },
+        {
+          "l": {
+            "en": "4 pcs",
+            "ar": "4 قطع"
+          },
+          "p": 16000
+        },
+        {
+          "l": {
+            "en": "8 pcs",
+            "ar": "8 قطع"
+          },
+          "p": 30000
+        }
+      ]
+    },
+    {
+      "cat": "chicken",
+      "id": "crispyc",
+      "en": "Crispy Chicken",
+      "ar": "دجاج كرسبي",
+      "de": "Hand-breaded and fried until shatteringly crisp.",
+      "da": "متبّل ومغطّى بالبقسماط ومقلي لحدّ ما يتقرمش.",
+      "art": "chicken",
+      "col": "#e3a23f",
+      "v": [
+        {
+          "l": {
+            "en": "3 pcs",
+            "ar": "3 قطع"
+          },
+          "p": 10000
+        },
+        {
+          "l": {
+            "en": "5 pcs",
+            "ar": "5 قطع"
+          },
+          "p": 16000
+        }
+      ]
+    },
+    {
+      "cat": "chicken",
+      "id": "zinger",
+      "en": "Zinger",
+      "ar": "زنجر",
+      "de": "Spicy, crunchy and full of heat.",
+      "da": "حار ومقرمش وفيهو حرارة حلوة.",
+      "art": "chicken",
+      "col": "#cf5a2a",
+      "tag": "hot",
+      "v": [
+        {
+          "l": {
+            "en": "3 pcs",
+            "ar": "3 قطع"
+          },
+          "p": 10500
+        },
+        {
+          "l": {
+            "en": "5 pcs",
+            "ar": "5 قطع"
+          },
+          "p": 17000
+        }
+      ]
+    },
+    {
+      "cat": "fries",
+      "id": "classic",
+      "en": "Classic Fries",
+      "ar": "بطاطس كلاسيك",
+      "de": "Golden fries, salted just right.",
+      "da": "بطاطس ذهبية بملح مظبوط.",
+      "v": [
+        {
+          "p": 3500
+        }
+      ],
+      "art": "fries",
+      "ld": "none"
+    },
+    {
+      "cat": "fries",
+      "id": "beefl",
+      "en": "Beef Loaded Fries",
+      "ar": "بطاطس محمّلة باللحم",
+      "de": "Fries topped with seasoned beef and cheese sauce.",
+      "da": "بطاطس فوقها لحم متبّل وصلصة جبنة.",
+      "v": [
+        {
+          "p": 8500
+        }
+      ],
+      "art": "fries",
+      "ld": "beef"
+    },
+    {
+      "cat": "fries",
+      "id": "chickl",
+      "en": "Crispy Chicken Loaded Fries",
+      "ar": "بطاطس محمّلة بالدجاج المقرمش",
+      "de": "Fries topped with crispy chicken bites and cheese sauce.",
+      "da": "بطاطس فوقها قطع دجاج مقرمش وصلصة جبنة.",
+      "v": [
+        {
+          "p": 8500
+        }
+      ],
+      "art": "fries",
+      "ld": "chick"
+    },
+    {
+      "cat": "fries",
+      "id": "cheesy",
+      "en": "Cheesy Fries",
+      "ar": "بطاطس بالجبنة",
+      "de": "Fries smothered in warm, melted cheese sauce.",
+      "da": "بطاطس مغطّاة بصلصة جبنة دافئة وذائبة.",
+      "v": [
+        {
+          "p": 6000
+        }
+      ],
+      "art": "fries",
+      "ld": "cheese"
+    },
+    {
+      "cat": "fries",
+      "id": "lava",
+      "en": "Lava Fries",
+      "ar": "لافا فرايز",
+      "de": "Fries drenched in our lava sauce. Pick original or spicy.",
+      "da": "بطاطس مغمورة بصلصة اللافا. اختار عادي أو حار.",
+      "art": "fries",
+      "ld": "lava",
+      "v": [
+        {
+          "l": {
+            "en": "Original",
+            "ar": "عادي"
+          },
+          "p": 7000
+        },
+        {
+          "l": {
+            "en": "Spicy",
+            "ar": "حار"
+          },
+          "p": 7500
+        }
+      ]
+    },
+    {
+      "cat": "fries",
+      "id": "wedges",
+      "en": "Potato Wedges",
+      "ar": "بطاطس ويدجز",
+      "de": "Thick-cut seasoned wedges, crisp outside and fluffy inside.",
+      "da": "شرائح بطاطس سميكة متبّلة، مقرمشة من برّه وطرية من جوّه.",
+      "v": [
+        {
+          "p": 5000
+        }
+      ],
+      "art": "fries",
+      "ld": "wedge"
+    },
+    {
+      "cat": "panini",
+      "id": "pcr",
+      "en": "Crispy Panini",
+      "ar": "بانيني كرسبي",
+      "de": "Crispy chicken, lettuce and sauce, pressed and toasted.",
+      "da": "دجاج مقرمش وخس وصلصة، مكبوس ومحمّص.",
+      "v": [
+        {
+          "p": 6500
+        }
+      ],
+      "art": "panini",
+      "fl": [
+        "#f2d27a",
+        "#7bbf4f",
+        "#e2a23c"
+      ]
+    },
+    {
+      "cat": "panini",
+      "id": "pcc",
+      "en": "Crispy Cheese Panini",
+      "ar": "بانيني كرسبي بالجبنة",
+      "de": "Crispy chicken with melted mozzarella.",
+      "da": "دجاج مقرمش مع موزاريلا ذائبة.",
+      "v": [
+        {
+          "p": 7500
+        }
+      ],
+      "art": "panini",
+      "fl": [
+        "#fff3c4",
+        "#e2a23c",
+        "#fff3c4"
+      ]
+    },
+    {
+      "cat": "panini",
+      "id": "pz",
+      "en": "Zinger Panini",
+      "ar": "بانيني زنجر",
+      "de": "Spicy zinger chicken with fresh veg and sauce.",
+      "da": "دجاج زنجر حار مع خضار طازجة وصلصة.",
+      "v": [
+        {
+          "p": 7000
+        }
+      ],
+      "art": "panini",
+      "fl": [
+        "#cf5a2a",
+        "#7bbf4f",
+        "#f2d27a"
+      ],
+      "tag": "hot"
+    },
+    {
+      "cat": "panini",
+      "id": "pzc",
+      "en": "Zinger Cheese Panini",
+      "ar": "بانيني زنجر بالجبنة",
+      "de": "Spicy zinger chicken with melted cheese.",
+      "da": "دجاج زنجر حار مع جبنة ذائبة.",
+      "v": [
+        {
+          "p": 8000
+        }
+      ],
+      "art": "panini",
+      "fl": [
+        "#cf5a2a",
+        "#fff3c4",
+        "#cf5a2a"
+      ],
+      "tag": "hot"
+    },
+    {
+      "cat": "panini",
+      "id": "psup",
+      "en": "Supreme Panini",
+      "ar": "بانيني سوبريم",
+      "de": "Chicken, cheese, olives, peppers and mushrooms.",
+      "da": "دجاج وجبنة وزيتون وفلفل وفطر.",
+      "v": [
+        {
+          "p": 8500
+        }
+      ],
+      "art": "panini",
+      "fl": [
+        "#e2a23c",
+        "#fff3c4",
+        "#3e9b4f"
+      ]
+    },
+    {
+      "cat": "panini",
+      "id": "pcr2",
+      "en": "Crunch Panini",
+      "ar": "بانيني كرنش",
+      "de": "Extra-crunchy chicken, cheese and crunchy topping.",
+      "da": "دجاج مقرمش زيادة مع جبنة وطبقة كرنشية.",
+      "v": [
+        {
+          "p": 8500
+        }
+      ],
+      "art": "panini",
+      "fl": [
+        "#d9902f",
+        "#fff3c4",
+        "#b3261e"
+      ]
+    },
+    {
+      "cat": "apps",
+      "id": "mozz",
+      "en": "Mozzarella Sticks",
+      "ar": "أصابع الموزاريلا",
+      "de": "Crispy outside, stretchy mozzarella inside.",
+      "da": "مقرمشة من برّه وموزاريلا مطاطية من جوّه.",
+      "art": "sticks",
+      "v": [
+        {
+          "l": {
+            "en": "5 pcs",
+            "ar": "5 قطع"
+          },
+          "p": 6500
+        }
+      ]
+    },
+    {
+      "cat": "apps",
+      "id": "garlic",
+      "en": "Garlic Bread",
+      "ar": "خبز بالثوم",
+      "de": "Toasted slices with garlic butter and herbs.",
+      "da": "شرائح محمّصة بزبدة الثوم والأعشاب.",
+      "art": "garlic",
+      "v": [
+        {
+          "l": {
+            "en": "5 pcs",
+            "ar": "5 قطع"
+          },
+          "p": 4500
+        }
+      ]
+    },
+    {
+      "cat": "kids",
+      "id": "nug",
+      "en": "Kids Nuggets Meal",
+      "ar": "وجبة ناجتس للأطفال",
+      "de": "Crispy chicken nuggets made for small appetites.",
+      "da": "قطع ناجتس دجاج مقرمشة على قدّ شهيّة الصغار.",
+      "art": "kids",
+      "v": [
+        {
+          "l": {
+            "en": "5 pcs",
+            "ar": "5 قطع"
+          },
+          "p": 6500
+        }
+      ]
+    },
+    {
+      "cat": "drinks",
+      "id": "coke",
+      "en": "Coca Cola",
+      "ar": "كوكاكولا",
+      "de": "Ice-cold and fizzy.",
+      "da": "باردة وفوّارة.",
+      "v": [
+        {
+          "p": 1500
+        }
+      ],
+      "art": "can",
+      "c": "#d62b27",
+      "w": "#fff",
+      "t": "Cola"
+    },
+    {
+      "cat": "drinks",
+      "id": "sprite",
+      "en": "Sprite",
+      "ar": "سبرايت",
+      "de": "Crisp lemon-lime refreshment.",
+      "da": "ليمون منعش.",
+      "v": [
+        {
+          "p": 1500
+        }
+      ],
+      "art": "can",
+      "c": "#2f9d4e",
+      "w": "#c9f0a4",
+      "t": "Lemon"
+    },
+    {
+      "cat": "drinks",
+      "id": "fo",
+      "en": "Fanta Orange",
+      "ar": "فانتا برتقال",
+      "de": "Bright, bubbly orange.",
+      "da": "برتقال لامع وفوّار.",
+      "v": [
+        {
+          "p": 1500
+        }
+      ],
+      "art": "can",
+      "c": "#f08a1c",
+      "w": "#ffd08a",
+      "t": "Orange"
+    },
+    {
+      "cat": "drinks",
+      "id": "fs",
+      "en": "Fanta Strawberry",
+      "ar": "فانتا فراولة",
+      "de": "Sweet strawberry fizz.",
+      "da": "فراولة حلوة وفوّارة.",
+      "v": [
+        {
+          "p": 1500
+        }
+      ],
+      "art": "can",
+      "c": "#e0405e",
+      "w": "#ffb3c1",
+      "t": "Berry"
+    },
+    {
+      "cat": "drinks",
+      "id": "shani",
+      "en": "Shani",
+      "ar": "شاني",
+      "de": "Classic fruity soda.",
+      "da": "مشروب فواكه كلاسيكي.",
+      "v": [
+        {
+          "p": 1500
+        }
+      ],
+      "art": "can",
+      "c": "#9c1f5a",
+      "w": "#f4a6c8",
+      "t": "Shani"
+    },
+    {
+      "cat": "drinks",
+      "id": "vimto",
+      "en": "Vimto",
+      "ar": "فيمتو",
+      "de": "Mixed-fruit favorite.",
+      "da": "نكهة الفواكه المشكّلة المحبوبة.",
+      "v": [
+        {
+          "p": 1500
+        }
+      ],
+      "art": "can",
+      "c": "#5b2a86",
+      "w": "#c9a6ea",
+      "t": "Vimto"
+    },
+    {
+      "cat": "drinks",
+      "id": "water",
+      "en": "Bottled Water",
+      "ar": "مياه معدنية",
+      "de": "Chilled still water.",
+      "da": "مياه باردة.",
+      "v": [
+        {
+          "p": 800
+        }
+      ],
+      "art": "bottle"
+    },
+    {
+      "cat": "juice",
+      "id": "mango",
+      "en": "Mango Juice",
+      "ar": "عصير مانجو",
+      "de": "Thick, sweet and made with ripe mango.",
+      "da": "كثيف وحلو من مانجو ناضجة.",
+      "v": [
+        {
+          "p": 4500
+        }
+      ],
+      "art": "juice",
+      "c": "#f2a41f",
+      "f": "mango"
+    },
+    {
+      "cat": "juice",
+      "id": "straw",
+      "en": "Strawberry Juice",
+      "ar": "عصير فراولة",
+      "de": "Fresh strawberries, blended cold.",
+      "da": "فراولة طازجة مخلوطة باردة.",
+      "v": [
+        {
+          "p": 4500
+        }
+      ],
+      "art": "juice",
+      "c": "#e0405a",
+      "f": "straw"
+    },
+    {
+      "cat": "juice",
+      "id": "lemon",
+      "en": "Lemon Juice",
+      "ar": "عصير ليمون",
+      "de": "Sharp, fresh and refreshing.",
+      "da": "حامض وطازج ومنعش.",
+      "v": [
+        {
+          "p": 3500
+        }
+      ],
+      "art": "juice",
+      "c": "#d9e04a",
+      "f": "lemon"
+    }
+  ],
+  "DESIGN": {}
+}
