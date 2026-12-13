@@ -38,7 +38,7 @@
 let data=null,editing=null,currentTextLang='en';const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function status(t,bad=false){$('#globalStatus').textContent=t;$('#globalStatus').style.color=bad?'#ffaaa3':'#b9e5c1'}
 function clone(x){return JSON.parse(JSON.stringify(x))}
-function init(){try{const w=$('#sourceFrame').contentWindow;if(!w.NAPOLI_DEFAULT_DATA){setTimeout(init,250);return}data=w.NAPOLI_DEFAULT_DATA();$('#jsonEditor').value=JSON.stringify(data,null,2);renderAll();status('تم تحميل بيانات Napoli Fries بنجاح.')}catch(e){status('تعذر قراءة بيانات الموقع. افتح الداشبورد من نفس استضافة الموقع بعد رفع الملفات.',true)}}
+function init(){try{const w=$('#sourceFrame').contentWindow;if(!w.NAPOLI_DEFAULT_DATA||!w.NAPOLI_READY){setTimeout(init,250);return}data=w.NAPOLI_DEFAULT_DATA();$('#jsonEditor').value=JSON.stringify(data,null,2);renderAll();status('تم تحميل بيانات Napoli Fries بنجاح.')}catch(e){status('تعذر قراءة بيانات الموقع. افتح الداشبورد من نفس استضافة الموقع بعد رفع الملفات.',true)}}
 $('#sourceFrame').addEventListener('load',()=>setTimeout(init,100));
 document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.side button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.page))});
 function renderAll(){renderItems();renderCats();renderTexts();renderRestaurant();renderDesign()}
