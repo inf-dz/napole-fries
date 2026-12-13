@@ -428,8 +428,19 @@ let ITEMS = [
  one("juice","lemon","Lemon Juice","عصير ليمون","Sharp, fresh and refreshing.","حامض وطازج ومنعش.",3500,"juice",{c:"#d9e04a",f:"lemon"})
 ];
 
+// Design settings are loaded from menu-data.json and applied to the live theme.
+let DESIGN = {};
+function applyDesign(){
+  const root=document.documentElement;
+  if(DESIGN.ink)root.style.setProperty('--ink',DESIGN.ink);
+  if(DESIGN.tomato)root.style.setProperty('--tomato',DESIGN.tomato);
+  if(DESIGN.basil)root.style.setProperty('--basil',DESIGN.basil);
+  if(DESIGN.bone)root.style.setProperty('--bone',DESIGN.bone);
+  if(DESIGN.ink)root.style.setProperty('--coal',DESIGN.ink);
+  if(DESIGN.ink)root.style.setProperty('--plate',DESIGN.ink);
+}
 // Expose a safe, serializable snapshot for the static admin dashboard.
-window.NAPOLI_DEFAULT_DATA = () => JSON.parse(JSON.stringify({CONFIG,T,CATS,ITEMS}));
+window.NAPOLI_DEFAULT_DATA = () => JSON.parse(JSON.stringify({CONFIG,T,CATS,ITEMS,DESIGN}));
 
 /* =====================================================================
    ILLUSTRATIONS (placeholder art until real photos are added)
@@ -673,9 +684,11 @@ $("#langBtn").addEventListener("click",()=>{
 async function bootMenu(){
   try {
     const r = await fetch('./menu-data.json?'+Date.now(), {cache:'no-store'});
-    if(r.ok){ const d=await r.json(); if(d.CONFIG)CONFIG=d.CONFIG; if(d.T)T=d.T; if(d.CATS)CATS=d.CATS; if(d.ITEMS)ITEMS=d.ITEMS; }
+    if(r.ok){ const d=await r.json(); if(d.CONFIG)CONFIG=d.CONFIG; if(d.T)T=d.T; if(d.CATS)CATS=d.CATS; if(d.ITEMS)ITEMS=d.ITEMS; if(d.DESIGN)DESIGN=d.DESIGN; }
   } catch(e) { console.info('Using built-in menu data'); }
+  applyDesign();
   applyLang();
+  window.NAPOLI_READY=true;
 }
 bootMenu();
 </script>
