@@ -5,15 +5,15 @@
       "ar": "ج.س"
     },
     "address": {
-      "en": "Your street, your city – add the real address",
-      "ar": "الشارع، المدينة – ضع العنوان الحقيقي هنا"
+      "en": " Khartoum, Riyadh District, Street 117, with Abdullah Al-Tayeb Street",
+      "ar": "الخرطوم حي الرياض شارع 117 مع شارع عبدالله الطيب"
     },
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Napoli+Fries",
     "hours": [
       {
         "en": "Every day",
         "ar": "كل يوم",
-        "t": "12:00 PM – 12:00 AM"
+        "t": "8:00 AM – 12:00 PM"
       }
     ],
     "phones": [
@@ -22,13 +22,13 @@
           "en": "Orders & inquiries",
           "ar": "الطلبات والاستفسار"
         },
-        "num": "+249000000000"
+        "num": "+24911726679"
       }
     ],
-    "whatsapp": "249000000000",
+    "whatsapp": "0911726679",
     "social": {
       "instagram": "https://instagram.com/napolifries",
-      "facebook": "https://facebook.com/napolifries",
+      "facebook": "https://www.facebook.com/napolifries",
       "tiktok": "https://tiktok.com/@napolifries",
       "snapchat": "https://snapchat.com/add/napolifries"
     }
