@@ -584,11 +584,11 @@ const L = o => o[lang];
 function applyLang(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
-  // Keep the Italian tricolour aligned with the active page direction.
+  // Italian flag colours stay fixed: green on the left, white in the middle, red on the right.
   const italianFlagGradient = document.getElementById("g");
   if(italianFlagGradient){
-    italianFlagGradient.setAttribute("x1", lang==="ar" ? "1" : "0");
-    italianFlagGradient.setAttribute("x2", lang==="ar" ? "0" : "1");
+    italianFlagGradient.setAttribute("x1", "0");
+    italianFlagGradient.setAttribute("x2", "1");
   }
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = T[lang][el.dataset.i]);
   $("#q").placeholder = T[lang].search;
