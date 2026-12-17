@@ -225,6 +225,20 @@ html[dir="rtl"] .card .bd{direction:rtl;text-align:right;padding:22px 24px 20px 
   .tag{top:8px;padding:3px 9px;font-size:.7rem}
   .hbtn i{display:none}
 }
+
+/* Shopping cart */
+.cart-fab{position:fixed;z-index:80;bottom:22px;right:22px;border:0;border-radius:999px;background:var(--tomato);color:#fff;padding:14px 19px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;font-family:inherit;box-shadow:0 12px 34px #0007;cursor:pointer}
+html[dir="rtl"] .cart-fab{right:auto;left:22px}.cart-count{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border-radius:99px;background:#fff;color:var(--ink);font-size:12px}
+.cart-overlay{position:fixed;inset:0;z-index:100;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:16px}.cart-overlay.open{display:flex}
+.cart-panel{width:min(620px,100%);max-height:min(82vh,760px);overflow:auto;background:#211c18;color:var(--bone);border:1px solid #ffffff20;border-radius:22px;padding:20px;box-shadow:0 25px 80px #0009}
+.cart-head,.cart-row,.cart-total{display:flex;align-items:center;justify-content:space-between;gap:12px}.cart-head{padding-bottom:14px;border-bottom:1px solid #ffffff20}.cart-head h2{margin:0;font-size:1.35rem}
+.cart-close{border:0;background:#ffffff15;color:inherit;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}.cart-empty{text-align:center;padding:34px 10px;color:#c8bdb0}
+.cart-row{padding:14px 0;border-bottom:1px solid #ffffff18;align-items:flex-start}.cart-row-info{min-width:0;flex:1}.cart-row-info strong{display:block;margin-bottom:4px}.cart-row-info small{color:#c8bdb0}.cart-row-price{white-space:nowrap;font-weight:800}
+.cart-qty{display:flex;align-items:center;gap:9px;margin-top:9px}.cart-qty button{width:29px;height:29px;border:0;border-radius:8px;background:#ffffff18;color:#fff;font-size:17px;cursor:pointer}.cart-remove{border:0;background:none;color:#ff9b8e;cursor:pointer;font-size:12px;margin-inline-start:8px}
+.cart-summary{padding-top:16px}.cart-total{font-size:1.15rem;font-weight:900;margin-bottom:14px}.cart-checkout{width:100%;border:0;border-radius:12px;background:#269b55;color:white;padding:15px;font-weight:900;font-size:1rem;cursor:pointer}.cart-checkout:disabled{opacity:.45;cursor:not-allowed}
+.card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.add-variant{min-width:0;max-width:100%;flex:1;padding:9px;border:1px solid #ffffff2b;border-radius:9px;background:#211c18;color:var(--bone);font:inherit}
+.add-cart{border:0;border-radius:9px;background:var(--tomato);color:white;padding:10px 13px;font-weight:800;cursor:pointer;white-space:nowrap}.add-cart i{margin-inline-end:5px}
+@media(max-width:520px){.cart-fab{bottom:14px;right:14px;padding:12px 15px}html[dir="rtl"] .cart-fab{right:auto;left:14px}.cart-overlay{padding:8px}.cart-panel{max-height:88vh;padding:16px}.card-actions{gap:6px}.add-cart{padding:9px 10px;font-size:.82rem}.add-variant{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -276,6 +290,11 @@ html[dir="rtl"] .card .bd{direction:rtl;text-align:right;padding:22px 24px 20px 
 </nav>
 
 <main class="wrap" id="cats"></main>
+<button class="cart-fab" id="cartFab" type="button" aria-label="Open shopping cart"><i class="fa-solid fa-basket-shopping"></i><span id="cartFabText">Cart</span><span class="cart-count" id="cartCount">0</span></button>
+<div class="cart-overlay" id="cartOverlay" aria-hidden="true"><section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+<div class="cart-head"><h2 id="cartTitle">Your order</h2><button class="cart-close" id="cartClose" type="button" aria-label="Close">×</button></div>
+<div id="cartLines"></div><div class="cart-summary"><div class="cart-total"><span id="cartTotalLabel">Total</span><span id="cartTotal">0</span></div>
+<button class="cart-checkout" id="cartCheckout" type="button"><i class="fa-brands fa-whatsapp"></i> <span id="cartCheckoutText">Send order on WhatsApp</span></button></div></section></div>
 <div class="wrap"><p class="empty" id="empty" data-i="empty"></p></div>
 
 <section class="about" id="about">
@@ -327,7 +346,7 @@ let CONFIG = {
   phones:   [{ label: { en: "Orders & inquiries", ar: "الطلبات والاستفسار" }, num: "+249000000000" }],
   whatsapp: "249000000000",
   social:   { instagram: "https://instagram.com/napolifries", facebook: "https://facebook.com/napolifries",
-              tiktok: "https://tiktok.com/@napolifries", snapchat: "https://snapchat.com/add/napolifries" }
+              tiktok: "https://tiktok.com/@napolifries", snapchat: "https://snapchat.com/add/napolifries", twitter: "" }
 };
 
 /* ---------- UI text ---------- */
@@ -595,7 +614,7 @@ function applyLang(){
   $("#langBtn").textContent = lang==="en" ? "العربية" : "English";
   $("#langBtn").setAttribute("aria-label", lang==="en" ? "Switch to Arabic" : "Switch to English");
   document.title = lang==="en" ? "Napoli Fries – Menu" : "نابولي فرايز – المنيو";
-  renderChips(); renderMenu(); renderAbout();
+  renderChips(); renderMenu(); renderAbout(); renderCart();
 }
 
 function renderChips(){
@@ -617,10 +636,11 @@ function card(it,cat){
     const dot = it.cat==="pizza" ? `<u style="width:${v.l.n-2}px;height:${v.l.n-2}px"></u>` : "";
     return `<div class="pr"><small>${dot}${L(v.l)}</small><b>${fmt(v.p)}</b></div>`;
   }).join("");
-  return `<article class="card" style="--glow:${cat.glow}" data-s="${(it.en+" "+it.ar).toLowerCase()}">
-    <div class="pic">${photo}${tag}</div>
-    <div class="bd"><h3>${L(it)}</h3><p>${lang==="en"?it.de:it.da}</p>
-    <div class="prices">${prices}</div>${multi?`<span class="cur" style="margin-top:2px">${cur}</span>`:""}</div></article>`;
+  const variantPicker = multi ? `<select class="add-variant" aria-label="${lang==="en"?"Choose size or option":"اختار الحجم أو النوع"}">${it.v.map((v,i)=>`<option value="${i}">${v.l?L(v.l):(lang==="en"?"Standard":"عادي")} — ${fmt(v.p)} ${cur}</option>`).join("")}</select>` : "";
+  return `<article class="card" style="--glow:${cat.glow}" data-s="${(it.en+" "+it.ar).toLowerCase()}" data-item-id="${it.id}">
+    <div class="pic">${photo}${tag}</div><div class="bd"><h3>${L(it)}</h3><p>${lang==="en"?it.de:it.da}</p>
+    <div class="prices">${prices}</div>${multi?`<span class="cur" style="margin-top:2px">${cur}</span>`:""}
+    <div class="card-actions">${variantPicker}<button class="add-cart" type="button" data-add-cart="${it.id}"><i class="fa-solid fa-plus"></i>${lang==="en"?"Add to cart":"أضف للسلة"}</button></div></div></article>`;
 }
 
 function renderMenu(){
@@ -661,19 +681,54 @@ function spy(){ const f=document.querySelector(".cat.on-view"); }
 
 const ICON = {
   ig:`<i class="fa-brands fa-instagram"></i>`, fb:`<i class="fa-brands fa-facebook-f"></i>`,
-  tt:`<i class="fa-brands fa-tiktok"></i>`, sc:`<i class="fa-brands fa-snapchat"></i>`
+  tt:`<i class="fa-brands fa-tiktok"></i>`, sc:`<i class="fa-brands fa-snapchat"></i>`,
+  tw:`<i class="fa-brands fa-x-twitter"></i>`
 };
 
+function whatsappNumber(){
+  const raw=String(CONFIG.whatsapp||"").replace(/\D/g,"");
+  if(raw.startsWith("249")) return raw;
+  if(raw.startsWith("0")) return "249"+raw.slice(1);
+  return raw;
+}
 function renderAbout(){
   $("#addr").textContent = L(CONFIG.address);
   $("#mapBtn").href = CONFIG.mapsUrl;
   $("#hours").innerHTML = CONFIG.hours.map(h=>`<li><b style="color:var(--bone)">${L(h)}</b><br><span class="dir-ltr">${h.t}</span></li>`).join("");
   $("#phones").innerHTML = CONFIG.phones.map(p=>`<a class="ln" href="tel:${p.num}"><span>${L(p.label)}</span><b class="dir-ltr">${p.num.replace(/^(\+\d{3})(\d+)$/,"$1 $2")}</b></a>`).join("")
-    + `<a class="ln" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener"><span><i class="fa-brands fa-whatsapp" style="color:#3aa75a"></i> ${T[lang].wa}</span><b class="dir-ltr">+${CONFIG.whatsapp}</b></a>`;
+    + `<a class="ln" href="https://wa.me/${whatsappNumber()}" target="_blank" rel="noopener"><span><i class="fa-brands fa-whatsapp" style="color:#3aa75a"></i> ${T[lang].wa}</span><b class="dir-ltr">+${whatsappNumber()}</b></a>`;
   const s=CONFIG.social;
-  $("#soc").innerHTML = [["Instagram",s.instagram,ICON.ig],["Facebook",s.facebook,ICON.fb],["TikTok",s.tiktok,ICON.tt],["Snapchat",s.snapchat,ICON.sc]]
-    .map(([n,u,i])=>`<a href="${u}" target="_blank" rel="noopener">${i}${n}</a>`).join("");
+  $("#soc").innerHTML = [["Instagram",s.instagram,ICON.ig],["Facebook",s.facebook,ICON.fb],["TikTok",s.tiktok,ICON.tt],["Snapchat",s.snapchat,ICON.sc],["X / Twitter",s.twitter,ICON.tw]]
+    .filter(([n,u])=>!!u).map(([n,u,i])=>`<a href="${u}" target="_blank" rel="noopener">${i}${n}</a>`).join("");
 }
+
+
+/* Shopping cart and WhatsApp checkout */
+let cart=[];try{cart=JSON.parse(localStorage.getItem("napoli_cart")||"[]");if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+const cartWords={en:{cart:"Cart",title:"Your order",empty:"Your cart is empty. Add dishes from the menu.",total:"Total",checkout:"Send order on WhatsApp",remove:"Remove",unit:"each"},ar:{cart:"السلة",title:"فاتورتك",empty:"السلة فاضية. أضف الأصناف من المنيو.",total:"الإجمالي",checkout:"إرسال الطلب عبر واتساب",remove:"حذف",unit:"للوحدة"}};
+function saveCart(){localStorage.setItem("napoli_cart",JSON.stringify(cart));renderCart();}
+function cartItem(id){return ITEMS.find(x=>String(x.id)===String(id));}
+function cartVariant(entry){const it=cartItem(entry.id);return it&&it.v[entry.v]||null;}
+function renderCart(){
+ const count=cart.reduce((n,x)=>n+x.qty,0),w=cartWords[lang];$("#cartCount").textContent=count;$("#cartFabText").textContent=w.cart;$("#cartTitle").textContent=w.title;$("#cartTotalLabel").textContent=w.total;$("#cartCheckoutText").textContent=w.checkout;
+ let total=0;const cur=CONFIG.currency[lang];
+ const rows=cart.map((e,i)=>{const it=cartItem(e.id),v=cartVariant(e);if(!it||!v)return "";const line=v.p*e.qty;total+=line;const option=v.l?L(v.l):(lang==="ar"?"عادي":"Standard");
+ return `<div class="cart-row"><div class="cart-row-info"><strong>${lang==="ar"?it.ar:it.en}</strong><small>${option} · ${fmt(v.p)} ${cur} ${w.unit}</small>
+ <div class="cart-qty"><button type="button" data-cart-minus="${i}" aria-label="Decrease">−</button><b>${e.qty}</b><button type="button" data-cart-plus="${i}" aria-label="Increase">+</button><button class="cart-remove" type="button" data-cart-remove="${i}">${w.remove}</button></div></div><div class="cart-row-price">${fmt(line)} ${cur}</div></div>`;}).join("");
+ $("#cartLines").innerHTML=rows||`<div class="cart-empty"><i class="fa-solid fa-basket-shopping" style="font-size:30px;display:block;margin-bottom:12px"></i>${w.empty}</div>`;
+ $("#cartTotal").textContent=fmt(total)+" "+cur;$("#cartCheckout").disabled=!cart.length;
+}
+function openCart(){renderCart();$("#cartOverlay").classList.add("open");$("#cartOverlay").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+function closeCart(){$("#cartOverlay").classList.remove("open");$("#cartOverlay").setAttribute("aria-hidden","true");document.body.style.overflow="";}
+$("#cartFab").addEventListener("click",openCart);$("#cartClose").addEventListener("click",closeCart);
+$("#cartOverlay").addEventListener("click",e=>{if(e.target===$("#cartOverlay"))closeCart();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+$("#cats").addEventListener("click",e=>{const b=e.target.closest("[data-add-cart]");if(!b)return;const id=b.dataset.addCart,it=cartItem(id),ce=b.closest(".card");if(!it)return;const sel=ce.querySelector(".add-variant"),vi=sel?Number(sel.value):0;const found=cart.find(x=>x.id===id&&x.v===vi);if(found)found.qty++;else cart.push({id,v:vi,qty:1});saveCart();const old=b.innerHTML;b.innerHTML='<i class="fa-solid fa-check"></i>'+(lang==="ar"?"أُضيف":"Added");b.disabled=true;setTimeout(()=>{b.innerHTML=old;b.disabled=false;},900);});
+$("#cartLines").addEventListener("click",e=>{const p=e.target.closest("[data-cart-plus]"),m=e.target.closest("[data-cart-minus]"),r=e.target.closest("[data-cart-remove]"),b=p||m||r;if(!b)return;const i=Number(b.dataset.cartPlus??b.dataset.cartMinus??b.dataset.cartRemove);if(!cart[i])return;if(p)cart[i].qty++;else if(m){cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);}else cart.splice(i,1);saveCart();});
+$("#cartCheckout").addEventListener("click",()=>{if(!cart.length)return;let total=0;const cur=CONFIG.currency[lang],lines=[];cart.forEach((e,i)=>{const it=cartItem(e.id),v=cartVariant(e);if(!it||!v)return;const sum=v.p*e.qty;total+=sum;lines.push(`${i+1}) ${lang==="ar"?it.ar:it.en} — ${v.l?L(v.l):(lang==="ar"?"عادي":"Standard")} × ${e.qty} = ${fmt(sum)} ${cur}`);});
+const heading=lang==="ar"?"مرحباً، داير أطلب من نابولي فرايز:\n\n":"Hello, I'd like to order from Napoli Fries:\n\n";
+const totalLine=(lang==="ar"?"\nالإجمالي: ":"\nTotal: ")+fmt(total)+" "+cur,ending=lang==="ar"?"\n\nيرجى تأكيد الطلب والتوصيل.":"\n\nPlease confirm my order and delivery.";
+window.open("https://wa.me/"+whatsappNumber()+"?text="+encodeURIComponent(heading+lines.join("\n")+totalLine+ending),"_blank","noopener");});
 
 /* hero extras */
 $("#o1").innerHTML = ART.pizza({id:"orb",tp:["pep","olive"]});
@@ -694,6 +749,7 @@ async function bootMenu(){
   } catch(e) { console.info('Using built-in menu data'); }
   applyDesign();
   applyLang();
+  renderCart();
   window.NAPOLI_READY=true;
 }
 bootMenu();
