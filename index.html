@@ -26,7 +26,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--mozz);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-.tri{display:flex;height:4px;border-radius:4px;overflow:hidden}
+.tri{display:flex;direction:ltr;height:4px;border-radius:4px;overflow:hidden}
 .tri i{flex:1}.tri i:nth-child(1){background:var(--basil)}.tri i:nth-child(2){background:var(--mozz)}.tri i:nth-child(3){background:var(--tomato)}
 
 /* ---------- header ---------- */
@@ -74,7 +74,7 @@ html[dir="rtl"] .btn .ar-flip{transform:scaleX(-1)}
 .orbit .o:nth-child(3){top:auto;bottom:11%;left:-1%}
 .rain{position:absolute;inset:0;pointer-events:none;z-index:1}
 .rain i{position:absolute;top:-80px;width:12px;height:64px;border-radius:5px;background:linear-gradient(#f6cf63,#e2a52b);opacity:0;animation:fall linear infinite;box-shadow:inset -2px 0 0 rgba(160,100,0,.35)}
-.hero .stripe{position:absolute;left:0;right:0;bottom:0;display:flex;height:6px;z-index:3}
+.hero .stripe{position:absolute;left:0;right:0;bottom:0;display:flex;direction:ltr;height:6px;z-index:3}
 .hero .stripe i{flex:1;transform:scaleX(0);transition:none;animation:grow .7s forwards}
 .hero .stripe i:nth-child(1){background:var(--basil);transform-origin:left;animation-delay:1.3s;box-shadow:0 0 22px var(--basil)}
 .hero .stripe i:nth-child(2){background:var(--mozz);animation-delay:1.55s;box-shadow:0 0 22px #fff}
